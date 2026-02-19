@@ -4,6 +4,8 @@ import logging
 
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
+from aiogram.client.session.aiohttp import AiohttpSession
+
 
 from buttons import user_menu, admin_menu
 from database import create_table, insert_user
@@ -11,12 +13,14 @@ from admin import dp as admin_router
 from users import dp as user_router
 
 from aiogram.types import ReplyKeyboardRemove
+PROXY_URL = 'http://proxy.server:3128'
+session = AiohttpSession(proxy=PROXY_URL)
 
 TOKEN = "8583022218:AAFHuKbGZB-7mE000ZL9BPf_WiRBvmvr_-I"
 
 logging.basicConfig(level=logging.INFO)
 
-bot = Bot(token=TOKEN)
+bot = Bot(token=TOKEN, session=session)
 dp = Dispatcher()
 
 ADMINS = [5952349097, ]
